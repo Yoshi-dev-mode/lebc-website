@@ -1,26 +1,559 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-silk: #fdfdfd;
+  --bg-stone: #f5f6f2;
+  --bg-sage-wash: #eaf4ec;
+  --brand-emerald: #1cb537;
+  --brand-emerald-deep: #137a26;
+  --brand-emerald-hover: #0e611e;
+  --brand-forest: #0b2915;
+  --brand-forest-soft: #143a21;
+  --ink-primary: #0f2417;
+  --ink-muted: #43574a;
+  --ink-on-dark-muted: #cbe0d1;
+  --accent-cedar: #9a5b2d;
+  --border-subtle: #dce5de;
+  --border-on-dark: rgba(203, 224, 209, 0.22);
+  --ease-sanctuary: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* Reversible Warm Candlelight Christmas theme (toggle IS_CHRISTMAS_SEASON in src/data/church.ts) */
+html[data-theme="christmas"] {
+  --bg-silk: #fcfaf5;
+  --bg-stone: #f4efe4;
+  --bg-sage-wash: #edf3ec;
+  --brand-forest: #0a2315;
+  --brand-forest-soft: #133622;
+  --brand-gold: #c6922e;
+  --brand-gold-soft: #e9c770;
+  --brand-crimson: #982027;
+  --brand-crimson-hover: #7c181e;
+  --border-subtle: #e2dccf;
+  --border-on-dark: rgba(233, 199, 112, 0.24);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-silk: var(--bg-silk);
+  --color-stone: var(--bg-stone);
+  --color-sage: var(--bg-sage-wash);
+  --color-emerald: var(--brand-emerald);
+  --color-emerald-deep: var(--brand-emerald-deep);
+  --color-emerald-hover: var(--brand-emerald-hover);
+  --color-forest: var(--brand-forest);
+  --color-forest-soft: var(--brand-forest-soft);
+  --color-ink: var(--ink-primary);
+  --color-ink-muted: var(--ink-muted);
+  --color-cedar: var(--accent-cedar);
+  --color-line: var(--border-subtle);
+
+  --font-sans: var(--font-figtree), "Figtree", system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-source-serif), "Source Serif 4", Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-silk);
+  color: var(--ink-primary);
+  scrollbar-color: #b7cbbd var(--bg-stone);
+  scrollbar-width: thin;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-silk);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  caret-color: var(--brand-emerald-deep);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--brand-forest);
+  color: var(--bg-silk);
+}
+
+a {
+  text-underline-offset: 0.22em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-emerald-deep);
+  outline-offset: 3px;
+}
+
+.dark-surface :focus-visible {
+  outline-color: #7ee390;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+/* Custom WebKit scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-stone);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #b7cbbd;
+  border-radius: 9999px;
+  border: 2px solid var(--bg-stone);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #8faf98;
+}
+
+/* Authored editorial motion — Warm Editorial Sanctuary */
+@keyframes heroPhotoOpen {
+  from {
+    transform: scale(1.045);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes sanctuaryReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sanctuaryPageEnter {
+  from {
+    opacity: 0.92;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sanctuaryPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sanctuaryLightboxBackdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sanctuaryLightboxFrame {
+  from {
+    opacity: 0;
+    transform: scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes sanctuaryPhotoSwap {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.hero-photo-open {
+  animation: heroPhotoOpen 0.9s var(--ease-sanctuary) both;
+  will-change: transform;
+}
+
+.sanctuary-reveal {
+  animation: sanctuaryReveal 0.65s var(--ease-sanctuary) both;
+}
+
+.sanctuary-reveal-delay-1 {
+  animation: sanctuaryReveal 0.65s var(--ease-sanctuary) 100ms both;
+}
+
+.sanctuary-reveal-delay-2 {
+  animation: sanctuaryReveal 0.6s var(--ease-sanctuary) 200ms both;
+}
+
+.sanctuary-page-enter {
+  animation: sanctuaryPageEnter 0.22s var(--ease-sanctuary) backwards;
+}
+
+.sanctuary-panel-in {
+  animation: sanctuaryPanelIn 0.28s var(--ease-sanctuary) backwards;
+}
+
+.sanctuary-lightbox-backdrop {
+  animation: sanctuaryLightboxBackdrop 0.22s var(--ease-sanctuary) both;
+}
+
+.sanctuary-lightbox-frame {
+  animation: sanctuaryLightboxFrame 0.28s var(--ease-sanctuary) both;
+}
+
+.sanctuary-photo-swap {
+  animation: sanctuaryPhotoSwap 0.22s var(--ease-sanctuary) both;
+}
+
+/* Progressive editorial photo curtain — stays visible if JS never sets data-ready */
+.photo-curtain {
+  transition:
+    clip-path 0.62s var(--ease-sanctuary),
+    opacity 0.52s var(--ease-sanctuary),
+    transform 0.68s var(--ease-sanctuary);
+}
+
+.photo-curtain[data-ready="true"][data-revealed="false"] {
+  clip-path: inset(0 0 5% 0 round 12px);
+  opacity: 0.88;
+  transform: scale(1.02);
+}
+
+.photo-curtain[data-revealed="true"] {
+  clip-path: inset(0 0 0% 0 round 12px);
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Desktop nav hover hairline */
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: var(--brand-emerald);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.22s var(--ease-sanctuary);
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Delicate seasonal hairline blending church emerald & candlelight gold */
+.christmas-gold-rule {
+  height: 2px;
+  background: linear-gradient(90deg, #1cb537 0%, #c6922e 50%, #982027 100%);
+}
+
+/* Frosted snow caps resting directly along the top edges of light-surface heading glyphs */
+.snow-heading-light {
+  filter: url(#lebc-snow-text-light);
+}
+
+/* Restrained winter snow motes — GPU transform only, scoped to dark pine bands */
+@keyframes snowfallDrift {
+  0% {
+    transform: translate3d(0, -12px, 0);
+  }
+  50% {
+    transform: translate3d(14px, 50vh, 0);
+  }
+  100% {
+    transform: translate3d(-10px, 105vh, 0);
+  }
+}
+
+.snow-mote {
+  position: absolute;
+  top: -10px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(252, 246, 227, 0.92) 0%, rgba(252, 246, 227, 0) 72%);
+  animation-name: snowfallDrift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@keyframes headerSnowFall {
+  0% {
+    transform: translate3d(0, -10px, 0);
+  }
+  50% {
+    transform: translate3d(8px, 42px, 0);
+  }
+  100% {
+    transform: translate3d(-4px, 90px, 0);
+  }
+}
+
+.header-snow-mote {
+  position: absolute;
+  top: -6px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #b8cedb 0%, rgba(184, 206, 219, 0.25) 65%, transparent 100%);
+  animation-name: headerSnowFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.header-snow-mote-light {
+  position: absolute;
+  top: -6px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.25) 65%, transparent 100%);
+  animation-name: headerSnowFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow-mote,
+  .header-snow-mote,
+  .header-snow-mote-light {
+    display: none;
+  }
+  .hero-photo-open,
+  .sanctuary-reveal,
+  .sanctuary-reveal-delay-1,
+  .sanctuary-reveal-delay-2,
+  .sanctuary-page-enter,
+  .sanctuary-panel-in,
+  .sanctuary-lightbox-frame {
+    animation: none;
+  }
+  .sanctuary-lightbox-backdrop,
+  .sanctuary-photo-swap {
+    animation-duration: 0.12s;
+  }
+  .photo-curtain,
+  .photo-curtain[data-ready="true"][data-revealed="false"] {
+    clip-path: none;
+    transform: none;
+    opacity: 1;
+    transition: opacity 0.2s ease;
+  }
+  .nav-link-underline::after {
+    transition: none;
+  }
+  .lebc-cursor-hover-dashed,
+  .lebc-cursor-click-burst,
+  .lebc-cursor-ring,
+  .lebc-cursor-rays-svg {
+    animation: none !important;
+  }
+  .lebc-cursor-arrow,
+  .lebc-cursor-hover-ring {
+    transition: opacity 0.12s ease !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Custom LEBC emerald interactive cursor (desktop fine pointers only) */
+@media (hover: hover) and (pointer: fine) {
+  html.lebc-custom-cursor,
+  html.lebc-custom-cursor * {
+    cursor: none !important;
+  }
+
+  html.lebc-custom-cursor input[type="text"],
+  html.lebc-custom-cursor input[type="email"],
+  html.lebc-custom-cursor input[type="tel"],
+  html.lebc-custom-cursor input[type="search"],
+  html.lebc-custom-cursor input[type="password"],
+  html.lebc-custom-cursor input[type="number"],
+  html.lebc-custom-cursor textarea,
+  html.lebc-custom-cursor [contenteditable="true"] {
+    cursor: text !important;
+  }
+
+  html.lebc-custom-cursor iframe {
+    cursor: auto !important;
+  }
+}
+
+@keyframes cursorDashSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes cursorRippleExpand {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.55);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+@keyframes cursorRayBurst {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.6);
+  }
+  65% {
+    opacity: 0.85;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.38);
+  }
+}
+
+.lebc-cursor-pointer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.14s var(--ease-sanctuary);
+}
+
+.lebc-cursor-pointer[data-visible="true"][data-hidden="false"] {
+  opacity: 1;
+}
+
+.lebc-cursor-arrow {
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  display: block;
+  transform-origin: 3px 3px;
+  filter:
+    drop-shadow(0 0 1.2px rgba(253, 253, 253, 0.95))
+    drop-shadow(0 2px 4px rgba(10, 35, 21, 0.28));
+  transition: transform 0.14s var(--ease-sanctuary);
+}
+
+.lebc-cursor-pointer[data-pressed="true"] .lebc-cursor-arrow {
+  transform: scale(0.9);
+}
+
+.lebc-cursor-hover-ring {
+  position: absolute;
+  top: -15px;
+  left: -15px;
+  width: 30px;
+  height: 30px;
+  opacity: 0;
+  transform: scale(0.65);
+  transform-origin: center;
+  transition:
+    opacity 0.18s var(--ease-sanctuary),
+    transform 0.22s var(--ease-sanctuary);
+}
+
+.lebc-cursor-pointer[data-hover="true"] .lebc-cursor-hover-ring {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.lebc-cursor-pointer[data-pressed="true"] .lebc-cursor-hover-ring {
+  transform: scale(0.84);
+}
+
+.lebc-cursor-hover-dashed {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cursorDashSpin 6s linear infinite;
+}
+
+.lebc-cursor-hover-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.lebc-cursor-click-burst {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.lebc-cursor-ripple-svg {
+  position: absolute;
+  top: -28px;
+  left: -28px;
+  overflow: visible;
+}
+
+.lebc-cursor-ring {
+  stroke: #1cb537;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: cursorRippleExpand 480ms var(--ease-sanctuary) forwards;
+}
+
+.lebc-cursor-ring-1 {
+  stroke-width: 1.9;
+  animation-delay: 0ms;
+}
+
+.lebc-cursor-ring-2 {
+  stroke-width: 1.5;
+  stroke: rgba(28, 181, 55, 0.72);
+  animation-delay: 45ms;
+}
+
+.lebc-cursor-ring-3 {
+  stroke-width: 1.15;
+  stroke: rgba(28, 181, 55, 0.45);
+  animation-delay: 90ms;
+}
+
+.lebc-cursor-rays-svg {
+  position: absolute;
+  top: -24px;
+  left: -24px;
+  overflow: visible;
+  transform-origin: center;
+  animation: cursorRayBurst 420ms var(--ease-sanctuary) forwards;
+}
+
+.lebc-cursor-ray {
+  stroke: #1cb537;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* Tabular numerals for service times, years, and follower counts */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }

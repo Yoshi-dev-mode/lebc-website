@@ -1,0 +1,147 @@
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, Pin } from "lucide-react";
+import { IS_CHRISTMAS_SEASON } from "@/data/church";
+import type { ChurchAnnouncement } from "@/lib/announcements";
+import { SnowHeading } from "@/components/ChristmasDecorations";
+
+interface AnnouncementsSectionProps {
+  announcements: ChurchAnnouncement[];
+  compact?: boolean;
+}
+
+export function AnnouncementsSection({
+  announcements,
+  compact = false,
+}: AnnouncementsSectionProps) {
+  if (!announcements.length) return null;
+
+  const gridClass =
+    announcements.length === 1
+      ? "grid grid-cols-1 max-w-3xl"
+      : announcements.length === 2
+        ? "grid grid-cols-1 md:grid-cols-2 gap-6"
+        : "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6";
+
+  return (
+    <section
+      aria-label="Church announcements"
+      className={`border-b border-line ${
+        compact ? "bg-stone py-14 sm:py-16" : "bg-sage py-16 sm:py-20"
+      }`}
+    >
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 space-y-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="space-y-1.5">
+            <SnowHeading
+              as="h2"
+              variant="light"
+              className="font-serif text-[clamp(1.75rem,3vw,2.25rem)] leading-[1.15] tracking-[-0.02em] font-medium text-ink"
+            >
+              Church Announcements
+            </SnowHeading>
+            <p className="text-[15px] text-ink-muted">
+              Latest schedules, gatherings, and notices from LEBC leadership.
+            </p>
+          </div>
+          {!compact && (
+            <Link
+              href="/events"
+              className="group inline-flex items-center gap-1.5 text-[14px] font-semibold text-emerald-deep hover:underline shrink-0"
+            >
+              Events &amp; gallery
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+            </Link>
+          )}
+        </div>
+
+        <div className={gridClass}>
+          {announcements.map((item) => {
+            const isExternal =
+              item.ctaUrl.startsWith("http://") || item.ctaUrl.startsWith("https://");
+            const showCta = Boolean(item.ctaLabel && item.ctaUrl);
+            const accentClass =
+              IS_CHRISTMAS_SEASON && item.isPinned
+                ? "text-[#982027]"
+                : "text-emerald-deep";
+
+            return (
+              <article
+                key={item.id}
+                className="rounded-xl bg-silk border border-line p-7 sm:p-8 flex flex-col justify-between gap-6 transition-colors duration-200 hover:border-[#b7cbbd]"
+              >
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[13px]">
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                      <span className={`font-semibold ${accentClass}`}>
+                        {item.category}
+                      </span>
+                      {item.eventDateLabel && (
+                        <>
+                          <span aria-hidden="true" className="text-ink-muted/60">
+                            &middot;
+                          </span>
+                          <span className="font-medium text-ink-muted tabular-nums">
+                            {item.eventDateLabel}
+                          </span>
+                        </>
+                      )}
+                    </div>
+
+                    {item.isPinned && (
+                      <span
+                        className={`inline-flex items-center gap-1 text-[12px] font-semibold ${
+                          IS_CHRISTMAS_SEASON ? "text-[#982027]" : "text-emerald-deep"
+                        }`}
+                      >
+                        <Pin className="h-3.5 w-3.5" aria-hidden="true" />
+                        Pinned
+                      </span>
+                    )}
+                  </div>
+
+                  <h3 className="font-serif text-[clamp(1.35rem,2vw,1.65rem)] font-medium leading-[1.22] tracking-[-0.02em] text-ink">
+                    {item.title}
+                  </h3>
+
+                  <p className="text-[15px] leading-[1.68] text-ink-muted max-w-[60ch]">
+                    {item.message}
+                  </p>
+                </div>
+
+                {showCta && (
+                  <div className="pt-5 border-t border-line">
+                    {isExternal ? (
+                      <a
+                        href={item.ctaUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-emerald-deep hover:text-emerald-hover hover:underline"
+                      >
+                        {item.ctaLabel}
+                        <ArrowUpRight
+                          className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          aria-hidden="true"
+                        />
+                      </a>
+                    ) : (
+                      <Link
+                        href={item.ctaUrl}
+                        className="group inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-emerald-deep hover:text-emerald-hover hover:underline"
+                      >
+                        {item.ctaLabel}
+                        <ArrowRight
+                          className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    )}
+                  </div>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
