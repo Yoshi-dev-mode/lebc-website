@@ -30,6 +30,11 @@ export const metadata: Metadata = {
     default: `${CHURCH.name} | Sundays 9:30 AM · Lemery, Batangas`,
     template: `%s | ${CHURCH.name}`,
   },
+  icons: {
+    icon: [{ url: "/images/lebc-logo.jpg?v=2", type: "image/jpeg" }],
+    shortcut: "/images/lebc-logo.jpg?v=2",
+    apple: "/images/lebc-logo.jpg?v=2",
+  },
   description:
     "Welcome to Lemery Evangelical Bible Church (LEBC), led by Pastor Emmanuel C. Aranas. Join us every Sunday at 9:30 AM at Filipinismo St., Corner Mariño, Lemery, Batangas — or watch live with #pamilyanglebc.",
   openGraph: {
