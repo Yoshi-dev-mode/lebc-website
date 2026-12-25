@@ -39,6 +39,12 @@ export interface EventPhoto {
   featuredOnHome?: boolean;
 }
 
+export interface VisitorFaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
 export const IS_CHRISTMAS_SEASON = true;
 
 export const CHRISTMAS_COPY = {
@@ -508,6 +514,39 @@ export const EVENT_PHOTOS: EventPhoto[] = [
     alt: "Lively indoor game during Family Day Out 2026 with church members laughing and peeking over a white blanket.",
     caption: "Friendly games and shared laughter across the whole church family.",
     imagePosition: "object-top",
+  },
+];
+
+export const VISITOR_FAQS: VisitorFaqItem[] = [
+  {
+    id: "wear",
+    question: "What should I wear?",
+    answer:
+      "Wear whatever makes you feel comfortable and respectful—polo shirts, casual dresses, jeans, or Sunday best are all part of our congregation every week.",
+  },
+  {
+    id: "parking",
+    question: "Where do I park?",
+    answer:
+      "Street and courtyard parking is available along Filipinismo St. and Corner Mariño right beside our church in Lemery. Arrive 10 to 15 minutes before our 9:30 AM service and our ushers at the entrance will gladly assist you and your family.",
+  },
+  {
+    id: "children",
+    question: "Are children and families welcome?",
+    answer:
+      "Yes—children, teenagers, parents, and grandparents are at the heart of LEBC. Our Christian Education team leads Sunday School classes and kids' outreach designed to help young hearts know Jesus personally.",
+  },
+  {
+    id: "length",
+    question: "How long is Sunday Worship?",
+    answer:
+      "We begin worship at 9:30 AM. Plan for about two hours of unhurried congregational singing, Scripture reading, prayer, and a clear message from God’s Word—followed by warm conversation after service.",
+  },
+  {
+    id: "welcome",
+    question: "Will I be asked to stand up or speak?",
+    answer:
+      "Never put on the spot. Our ushers will welcome you warmly at the door, and you are free to sit, listen, and participate at your own comfort level.",
   },
 ];
 

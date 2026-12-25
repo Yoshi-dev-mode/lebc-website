@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowUpRight, Clock, MapPin, HeartHandshake } from "lucide-react";
-import { CHURCH, WEEKLY_GATHERINGS } from "@/data/church";
+import { CHURCH, VISITOR_FAQS, WEEKLY_GATHERINGS } from "@/data/church";
 import { getSiteTheme } from "@/lib/theme";
 import {
   PlanYourVisitForm,
   PrayerRequestForm,
 } from "@/components/VisitAndPrayerForms";
 import { RevealFrame } from "@/components/RevealFrame";
+import { VisitorFaqAccordion } from "@/components/VisitorFaqAccordion";
 import { ChristmasDivider, ChristmasTree, SnowHeading } from "@/components/ChristmasDecorations";
 
 export const metadata: Metadata = {
@@ -133,63 +134,37 @@ export default async function VisitPage() {
 
       {/* What to Expect Quick Answers */}
       <section className="bg-silk py-20 sm:py-24 border-t border-b border-line">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 space-y-10">
-          {isChristmas && <ChristmasDivider className="mb-2" />}
-          <SnowHeading
-            as="h2"
-            variant="light"
-            className="font-serif text-[clamp(1.85rem,3vw,2.4rem)] leading-[1.16] tracking-[-0.02em] font-medium text-ink"
-          >
-            Common questions from first-time guests
-          </SnowHeading>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-8 border-t border-line pt-8">
-            <div className="space-y-2">
-              <h3 className="font-serif text-xl font-medium text-ink">
-                What should I wear?
-              </h3>
-              <p className="text-[15px] leading-[1.65] text-ink-muted">
-                Wear whatever makes you feel comfortable and respectful—polo
-                shirts, casual dresses, jeans, or Sunday best are all part of
-                our congregation every week.
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          {isChristmas && <ChristmasDivider className="mb-10" />}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <div className="lg:col-span-5 space-y-4">
+              <SnowHeading
+                as="h2"
+                variant="light"
+                className="font-serif text-[clamp(1.85rem,3vw,2.4rem)] leading-[1.16] tracking-[-0.02em] font-medium text-ink"
+              >
+                Common questions from first-time guests
+              </SnowHeading>
+              <p className="text-[15px] leading-[1.65] text-ink-muted max-w-[44ch]">
+                A few practical details so you know what to expect before
+                stepping through our doors on Sunday morning.
               </p>
+              <a
+                href={CHURCH.messengerUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-1.5 pt-1 text-[14px] font-medium text-emerald-deep hover:underline"
+              >
+                Have another question? Message {CHURCH.handle}
+                <ArrowUpRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </a>
             </div>
 
-            <div className="space-y-2">
-              <h3 className="font-serif text-xl font-medium text-ink">
-                How long is Sunday Worship?
-              </h3>
-              <p className="text-[15px] leading-[1.65] text-ink-muted">
-                We begin worship at{" "}
-                <span className="font-medium text-ink tabular-nums">
-                  {CHURCH.sundayTime}
-                </span>
-                . Plan for about two hours of unhurried congregational singing,
-                Scripture reading, prayer, and a thoughtful message from God’s
-                Word—followed by warm conversation after service.
-              </p>
-            </div>
-
-            <div className="space-y-2">
-              <h3 className="font-serif text-xl font-medium text-ink">
-                Are children and families welcome?
-              </h3>
-              <p className="text-[15px] leading-[1.65] text-ink-muted">
-                Yes—children, teenagers, parents, and grandparents are at the
-                heart of {CHURCH.shortName}. Our Christian Education team leads
-                Sunday School classes and kids’ outreach designed to help young
-                hearts know Jesus personally.
-              </p>
-            </div>
-
-            <div className="space-y-2">
-              <h3 className="font-serif text-xl font-medium text-ink">
-                Will I be asked to stand up or speak?
-              </h3>
-              <p className="text-[15px] leading-[1.65] text-ink-muted">
-                Never put on the spot. Our ushers will welcome you warmly at the
-                door, and you are free to participate at your own comfort level.
-              </p>
+            <div className="lg:col-span-7">
+              <VisitorFaqAccordion items={VISITOR_FAQS} defaultOpenId="wear" />
             </div>
           </div>
         </div>
