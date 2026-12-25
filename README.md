@@ -57,11 +57,11 @@ Built for a **51-year local evangelical Bible church** (`@lebcfamily`, est. 1975
 
 ```mermaid
 flowchart LR
-  Admin["LEBC Admin Portal (PWA)"] -->|Authenticated CRUD| DB["Supabase Postgres (RLS)"]
-  DB -->|Public Active Rows (1m cache)| Web["lebc-website (Next.js 16 on Vercel)"]
-  FB["Meta Graph API v21.0 (@lebcfamily)"] -->|Live Streams & Followers (5m cache)| Web
-  Web -->|SSR + Edge Cached Routes| Users["Visitors (Desktop & Mobile)"]
-  Users -->|1-Click Visit & Prayer Handoff| Msg["Facebook Messenger"]
+  Admin["LEBC Admin Portal (PWA)"] -->|"Authenticated CRUD"| DB["Supabase Postgres (RLS)"]
+  DB -->|"Public Active Rows · 1m cache"| Web["lebc-website (Next.js 16 on Vercel)"]
+  FB["Meta Graph API v21.0 (@lebcfamily)"] -->|"Live Streams & Followers · 5m cache"| Web
+  Web -->|"SSR + Edge Cached Routes"| Users["Visitors (Desktop & Mobile)"]
+  Users -->|"1-Click Visit & Prayer Handoff"| Msg["Facebook Messenger"]
 ```
 
 ---
