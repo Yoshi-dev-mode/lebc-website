@@ -9,6 +9,7 @@ import {
 } from "@/components/VisitAndPrayerForms";
 import { RevealFrame } from "@/components/RevealFrame";
 import { VisitorFaqAccordion } from "@/components/VisitorFaqAccordion";
+import { AddToCalendarButton } from "@/components/AddToCalendarButton";
 import { ChristmasDivider, ChristmasTree, SnowHeading } from "@/components/ChristmasDecorations";
 
 export const metadata: Metadata = {
@@ -54,6 +55,15 @@ export default async function VisitPage() {
                 <MapPin className="h-5 w-5 text-emerald-deep shrink-0 mt-0.5" />
                 <span>{CHURCH.address}</span>
               </p>
+            </div>
+
+            <div className="pt-2 flex flex-wrap items-center gap-3">
+              <AddToCalendarButton
+                mode="sunday"
+                label="Remind Me This Sunday (9:30 AM)"
+                variant="solid"
+                isChristmas={isChristmas}
+              />
             </div>
           </div>
 

@@ -9,6 +9,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { buildMessengerLink, CHURCH } from "@/data/church";
+import { AddToCalendarButton } from "@/components/AddToCalendarButton";
 
 function copyTextFallback(text: string): Promise<void> {
   if (navigator.clipboard?.writeText) {
@@ -107,6 +108,12 @@ export function PlanYourVisitForm() {
               </>
             )}
           </button>
+
+          <AddToCalendarButton
+            mode="sunday"
+            label="Add Sunday to Calendar"
+            variant="outline"
+          />
 
           <button
             type="button"

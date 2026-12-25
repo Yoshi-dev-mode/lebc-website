@@ -2,8 +2,13 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Pin } from "lucide-react";
 import type { ChurchAnnouncement } from "@/lib/announcements";
 import { getSiteTheme, type SiteTheme } from "@/lib/theme";
+import {
+  canAddAnnouncementToCalendar,
+  isSundayServiceAnnouncement,
+} from "@/lib/calendar";
 import { SnowHeading } from "@/components/ChristmasDecorations";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { AddToCalendarButton } from "@/components/AddToCalendarButton";
 
 interface AnnouncementsSectionProps {
   announcements: ChurchAnnouncement[];
@@ -66,6 +71,8 @@ export async function AnnouncementsSection({
             const isExternal =
               item.ctaUrl.startsWith("http://") || item.ctaUrl.startsWith("https://");
             const showCta = Boolean(item.ctaLabel && item.ctaUrl);
+            const hasCalendar = canAddAnnouncementToCalendar(item);
+            const isSunday = isSundayServiceAnnouncement(item);
             const accentClass =
               isChristmas && item.isPinned
                 ? "text-[#982027]"
@@ -74,7 +81,11 @@ export async function AnnouncementsSection({
                   : "text-emerald-deep";
 
             return (
-              <ScrollReveal key={item.id} delay={idx * 0.07} className="flex">
+              <ScrollReveal
+                key={item.id}
+                delay={idx * 0.07}
+                className="relative flex focus-within:z-20"
+              >
                 <article
                   className="flex-1 rounded-xl bg-silk border border-line p-7 sm:p-8 flex flex-col justify-between gap-6 transition-colors duration-200 hover:border-[#b7cbbd]"
                 >
@@ -121,32 +132,49 @@ export async function AnnouncementsSection({
                     </p>
                   </div>
 
-                  {showCta && (
-                    <div className="pt-5 border-t border-line">
-                      {isExternal ? (
-                        <a
-                          href={item.ctaUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="group inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-emerald-deep hover:text-emerald-hover hover:underline"
-                        >
-                          {item.ctaLabel}
-                          <ArrowUpRight
-                            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                            aria-hidden="true"
-                          />
-                        </a>
-                      ) : (
-                        <Link
-                          href={item.ctaUrl}
-                          className="group inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-emerald-deep hover:text-emerald-hover hover:underline"
-                        >
-                          {item.ctaLabel}
-                          <ArrowRight
-                            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                            aria-hidden="true"
-                          />
-                        </Link>
+                  {(showCta || hasCalendar) && (
+                    <div className="pt-5 border-t border-line flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5">
+                      {showCta &&
+                        (isExternal ? (
+                          <a
+                            href={item.ctaUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-emerald-deep hover:text-emerald-hover hover:underline"
+                          >
+                            {item.ctaLabel}
+                            <ArrowUpRight
+                              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                              aria-hidden="true"
+                            />
+                          </a>
+                        ) : (
+                          <Link
+                            href={item.ctaUrl}
+                            className="group inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-emerald-deep hover:text-emerald-hover hover:underline"
+                          >
+                            {item.ctaLabel}
+                            <ArrowRight
+                              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                              aria-hidden="true"
+                            />
+                          </Link>
+                        ))}
+
+                      {hasCalendar && (
+                        <AddToCalendarButton
+                          mode="announcement"
+                          announcement={{
+                            id: item.id,
+                            title: item.title,
+                            message: item.message,
+                            category: item.category,
+                            eventDateLabel: item.eventDateLabel,
+                          }}
+                          label={isSunday ? "Remind Me (9:30 AM)" : "Add to Calendar"}
+                          variant="subtle"
+                          align={showCta ? "right" : "left"}
+                        />
                       )}
                     </div>
                   )}
