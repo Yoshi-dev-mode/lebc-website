@@ -1,21 +1,34 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Clock, MapPin, MessageCircle } from "lucide-react";
-import { CHRISTMAS_COPY, CHURCH, IS_CHRISTMAS_SEASON, NAV_LINKS } from "@/data/church";
+import { ANNIVERSARY_COPY, CHRISTMAS_COPY, CHURCH, NAV_LINKS } from "@/data/church";
 import { getFacebookPageData } from "@/lib/facebook";
+import type { SiteTheme } from "@/lib/theme";
 import { SeasonalSnowfall } from "@/components/SeasonalSnowfall";
 import { ChristmasTree, PineTreeSkyline } from "@/components/ChristmasDecorations";
 
-export async function SiteFooter() {
+interface SiteFooterProps {
+  theme: SiteTheme;
+}
+
+export async function SiteFooter({ theme }: SiteFooterProps) {
   const fb = await getFacebookPageData();
+  const isChristmas = theme === "christmas";
+  const isAnniversary = theme === "anniversary";
 
   return (
     <footer className="dark-surface relative overflow-hidden bg-forest text-silk">
       <div
         aria-hidden="true"
-        className={IS_CHRISTMAS_SEASON ? "christmas-gold-rule relative z-10" : "h-[2px] bg-emerald"}
+        className={
+          isChristmas
+            ? "christmas-gold-rule relative z-10"
+            : isAnniversary
+              ? "anniversary-gold-rule relative z-10"
+              : "h-[2px] bg-emerald"
+        }
       />
-      {IS_CHRISTMAS_SEASON && (
+      {isChristmas && (
         <>
           <SeasonalSnowfall />
           <PineTreeSkyline />
@@ -142,7 +155,7 @@ export async function SiteFooter() {
             © 2026 {CHURCH.name}. All rights reserved.
           </p>
           <p className="font-medium text-silk tabular-nums inline-flex items-center gap-2">
-            {IS_CHRISTMAS_SEASON ? (
+            {isChristmas ? (
               <>
                 <ChristmasTree size="sm" variant="dark" className="w-5 h-6" />
                 <span>
@@ -151,6 +164,12 @@ export async function SiteFooter() {
                   {fb.followerCount.toLocaleString()} followers on Facebook
                 </span>
               </>
+            ) : isAnniversary ? (
+              <span>
+                <span className="text-[#f1d58a]">{ANNIVERSARY_COPY.footerGreeting}</span>
+                {" · "}
+                {fb.followerCount.toLocaleString()} followers on Facebook
+              </span>
             ) : (
               <>
                 {CHURCH.hashtag} · {fb.followerCount.toLocaleString()} followers on Facebook

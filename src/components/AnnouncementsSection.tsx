@@ -1,20 +1,26 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Pin } from "lucide-react";
-import { IS_CHRISTMAS_SEASON } from "@/data/church";
 import type { ChurchAnnouncement } from "@/lib/announcements";
+import { getSiteTheme, type SiteTheme } from "@/lib/theme";
 import { SnowHeading } from "@/components/ChristmasDecorations";
 import { ScrollReveal } from "@/components/ScrollReveal";
 
 interface AnnouncementsSectionProps {
   announcements: ChurchAnnouncement[];
   compact?: boolean;
+  theme?: SiteTheme;
 }
 
-export function AnnouncementsSection({
+export async function AnnouncementsSection({
   announcements,
   compact = false,
+  theme,
 }: AnnouncementsSectionProps) {
   if (!announcements.length) return null;
+
+  const activeTheme = theme ?? (await getSiteTheme());
+  const isChristmas = activeTheme === "christmas";
+  const isAnniversary = activeTheme === "anniversary";
 
   const gridClass =
     announcements.length === 1
@@ -61,9 +67,11 @@ export function AnnouncementsSection({
               item.ctaUrl.startsWith("http://") || item.ctaUrl.startsWith("https://");
             const showCta = Boolean(item.ctaLabel && item.ctaUrl);
             const accentClass =
-              IS_CHRISTMAS_SEASON && item.isPinned
+              isChristmas && item.isPinned
                 ? "text-[#982027]"
-                : "text-emerald-deep";
+                : isAnniversary && item.isPinned
+                  ? "text-[#8e6412]"
+                  : "text-emerald-deep";
 
             return (
               <ScrollReveal key={item.id} delay={idx * 0.07} className="flex">
@@ -91,7 +99,11 @@ export function AnnouncementsSection({
                       {item.isPinned && (
                         <span
                           className={`inline-flex items-center gap-1 text-[12px] font-semibold ${
-                            IS_CHRISTMAS_SEASON ? "text-[#982027]" : "text-emerald-deep"
+                            isChristmas
+                              ? "text-[#982027]"
+                              : isAnniversary
+                                ? "text-[#8e6412]"
+                                : "text-emerald-deep"
                           }`}
                         >
                           <Pin className="h-3.5 w-3.5" aria-hidden="true" />

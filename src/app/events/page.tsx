@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { CHURCH, IS_CHRISTMAS_SEASON } from "@/data/church";
+import { CHURCH } from "@/data/church";
 import { FACEBOOK_ALBUM_ARCHIVE } from "@/data/albums";
 import { getPublicAnnouncements } from "@/lib/announcements";
+import { getSiteTheme } from "@/lib/theme";
 import { AnnouncementsSection } from "@/components/AnnouncementsSection";
 import { EventPhotoGallery } from "@/components/EventPhotoGallery";
 import { FacebookAlbumArchive } from "@/components/FacebookAlbumArchive";
@@ -17,7 +18,12 @@ export const metadata: Metadata = {
 };
 
 export default async function EventsPage() {
-  const announcements = await getPublicAnnouncements();
+  const [announcements, theme] = await Promise.all([
+    getPublicAnnouncements(),
+    getSiteTheme(),
+  ]);
+  const isChristmas = theme === "christmas";
+  const isAnniversary = theme === "anniversary";
 
   return (
     <>
@@ -26,7 +32,7 @@ export default async function EventsPage() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-3xl space-y-4">
             <div className="flex items-start gap-4">
-              {IS_CHRISTMAS_SEASON && <ChristmasTree size="md" className="hidden sm:block mt-1" />}
+              {isChristmas && <ChristmasTree size="md" className="hidden sm:block mt-1" />}
               <SnowHeading
                 as="h1"
                 variant="light"
@@ -35,7 +41,11 @@ export default async function EventsPage() {
                 Recent events &amp; moments from{" "}
                 <span
                   className={`italic ${
-                    IS_CHRISTMAS_SEASON ? "text-[#982027]" : "text-emerald-deep"
+                    isChristmas
+                      ? "text-[#982027]"
+                      : isAnniversary
+                        ? "text-[#8e6412]"
+                        : "text-emerald-deep"
                   }`}
                 >
                   {CHURCH.hashtag}
@@ -61,7 +71,7 @@ export default async function EventsPage() {
       </section>
 
       {/* Live Announcements from LEBC Admin Portal / Supabase */}
-      <AnnouncementsSection announcements={announcements} compact />
+      <AnnouncementsSection announcements={announcements} compact theme={theme} />
 
       {/* Interactive Filterable Gallery */}
       <section className="bg-silk py-14 sm:py-20">
@@ -102,7 +112,7 @@ export default async function EventsPage() {
 
       {/* Closing Invitation */}
       <section className="dark-surface relative overflow-hidden bg-forest text-silk py-16 sm:py-20">
-        {IS_CHRISTMAS_SEASON && (
+        {isChristmas && (
           <>
             <SeasonalSnowfall />
             <PineTreeSkyline />
@@ -127,7 +137,7 @@ export default async function EventsPage() {
             <Link
               href="/visit"
               className={`inline-flex items-center gap-2 rounded-md px-6 py-3.5 text-[15px] font-semibold transition-colors ${
-                IS_CHRISTMAS_SEASON
+                isChristmas
                   ? "bg-[#982027] text-[#fcfaf5] hover:bg-[#7c181e]"
                   : "bg-emerald text-forest hover:bg-[#3ad155]"
               }`}

@@ -7,8 +7,9 @@ import { ChristmasBanner } from "@/components/ChristmasBanner";
 import { SnowTextFilterDefs } from "@/components/ChristmasDecorations";
 import { EmeraldCursor } from "@/components/EmeraldCursor";
 import { MotionProvider } from "@/components/MotionProvider";
-import { CHURCH, IS_CHRISTMAS_SEASON } from "@/data/church";
+import { CHURCH } from "@/data/church";
 import { getSiteUrl } from "@/lib/site-url";
+import { getSiteTheme } from "@/lib/theme";
 
 const figtree = Figtree({
   subsets: ["latin"],
@@ -63,11 +64,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const theme = await getSiteTheme();
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Church",
@@ -96,7 +99,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme={IS_CHRISTMAS_SEASON ? "christmas" : undefined}
+      data-theme={theme !== "default" ? theme : undefined}
       className={`${figtree.variable} ${sourceSerif.variable}`}
     >
       <body className="min-h-screen flex flex-col bg-silk text-ink antialiased">
@@ -105,11 +108,11 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <MotionProvider>
-          {IS_CHRISTMAS_SEASON && <SnowTextFilterDefs />}
-          {IS_CHRISTMAS_SEASON && <ChristmasBanner />}
-          <SiteHeader />
+          {theme === "christmas" && <SnowTextFilterDefs />}
+          <ChristmasBanner theme={theme} />
+          <SiteHeader theme={theme} />
           <main className="flex-1">{children}</main>
-          <SiteFooter />
+          <SiteFooter theme={theme} />
           <EmeraldCursor />
         </MotionProvider>
       </body>

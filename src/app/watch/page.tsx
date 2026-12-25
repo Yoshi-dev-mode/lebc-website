@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Play, Radio } from "lucide-react";
-import { CHURCH, IS_CHRISTMAS_SEASON } from "@/data/church";
+import { CHURCH } from "@/data/church";
 import { getFacebookPageData } from "@/lib/facebook";
+import { getSiteTheme } from "@/lib/theme";
 import { ShareInviteToolkit } from "@/components/ShareInviteToolkit";
 import { SeasonalSnowfall } from "@/components/SeasonalSnowfall";
 import { PineTreeSkyline, SnowHeading } from "@/components/ChristmasDecorations";
@@ -16,13 +17,18 @@ export const metadata: Metadata = {
 };
 
 export default async function WatchPage() {
-  const fb = await getFacebookPageData();
+  const [fb, theme] = await Promise.all([
+    getFacebookPageData(),
+    getSiteTheme(),
+  ]);
+  const isChristmas = theme === "christmas";
+  const isAnniversary = theme === "anniversary";
 
   return (
     <>
       {/* Live Stream Hero Split */}
       <section className="dark-surface relative overflow-hidden bg-forest text-silk py-16 sm:py-24">
-        {IS_CHRISTMAS_SEASON && (
+        {isChristmas && (
           <>
             <SeasonalSnowfall />
             <PineTreeSkyline />
@@ -44,7 +50,7 @@ export default async function WatchPage() {
               Watch Sunday Worship live with{" "}
               <span
                 className={`italic ${
-                  IS_CHRISTMAS_SEASON ? "text-[#f1d58a]" : "text-[#b5f2bf]"
+                  isChristmas || isAnniversary ? "text-[#f1d58a]" : "text-[#b5f2bf]"
                 }`}
               >
                 {CHURCH.hashtag}
@@ -65,7 +71,7 @@ export default async function WatchPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`inline-flex items-center gap-2 rounded-md px-6 py-3.5 text-[15px] font-semibold transition-colors ${
-                  IS_CHRISTMAS_SEASON
+                  isChristmas
                     ? "bg-[#982027] text-[#fcfaf5] hover:bg-[#7c181e]"
                     : "bg-emerald text-forest hover:bg-[#3ad155]"
                 }`}

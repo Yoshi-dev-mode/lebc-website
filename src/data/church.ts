@@ -51,6 +51,16 @@ export const CHRISTMAS_COPY = {
   footerGreeting: "Maligayang Pasko mula sa #pamilyanglebc",
 } as const;
 
+export const ANNIVERSARY_COPY = {
+  bannerShort: "Celebrating 51 Years of God’s Faithfulness",
+  bannerVerse: "“Great is Thy faithfulness” — Lamentations 3:23",
+  bannerCta: "Anniversary Photos",
+  bannerHref: "/events",
+  heroSubtitle:
+    "Celebrating 51 years of God’s faithfulness in Lemery, Batangas—a warm, Bible-believing household proclaiming Christ as Lord, saved by grace through faith in Christ alone.",
+  footerGreeting: "51 Years of God’s Faithfulness · #pamilyanglebc",
+} as const;
+
 export const CHURCH = {
   name: "Lemery Evangelical Bible Church",
   shortName: "LEBC",

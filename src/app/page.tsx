@@ -9,15 +9,16 @@ import {
   Play,
 } from "lucide-react";
 import {
+  ANNIVERSARY_COPY,
   CHRISTMAS_COPY,
   CHURCH,
   EVENT_PHOTOS,
-  IS_CHRISTMAS_SEASON,
   MINISTRIES,
   RECENT_EVENTS,
 } from "@/data/church";
 import { getFacebookPageData } from "@/lib/facebook";
 import { getPublicAnnouncements } from "@/lib/announcements";
+import { getSiteTheme } from "@/lib/theme";
 import { AnnouncementsSection } from "@/components/AnnouncementsSection";
 import { ShareInviteToolkit } from "@/components/ShareInviteToolkit";
 import { RevealFrame } from "@/components/RevealFrame";
@@ -26,10 +27,13 @@ import { ChristmasTree, PineTreeSkyline, SnowHeading } from "@/components/Christ
 import { FollowerCounter } from "@/components/FollowerCounter";
 
 export default async function HomePage() {
-  const [fb, announcements] = await Promise.all([
+  const [fb, announcements, theme] = await Promise.all([
     getFacebookPageData(),
     getPublicAnnouncements(),
+    getSiteTheme(),
   ]);
+  const isChristmas = theme === "christmas";
+  const isAnniversary = theme === "anniversary";
   const featuredStreams = fb.livestreams.slice(0, 3);
   const featuredPhotos = EVENT_PHOTOS.filter((p) => p.featuredOnHome);
   const albumLookup = new Map(RECENT_EVENTS.map((a) => [a.id, a]));
@@ -55,7 +59,7 @@ export default async function HomePage() {
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-r from-[#071c0e]/80 via-[#071c0e]/35 to-transparent"
         />
-        {IS_CHRISTMAS_SEASON && (
+        {isChristmas && (
           <>
             <div
               aria-hidden="true"
@@ -63,6 +67,12 @@ export default async function HomePage() {
             />
             <SeasonalSnowfall />
           </>
+        )}
+        {isAnniversary && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_76%_22%,rgba(233,199,112,0.2),transparent_58%)]"
+          />
         )}
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-5 sm:px-8 pt-28 pb-12 sm:pb-14">
@@ -75,7 +85,7 @@ export default async function HomePage() {
               A Place to Belong.{" "}
               <span
                 className={`italic font-normal ${
-                  IS_CHRISTMAS_SEASON ? "text-[#f1d58a]" : "text-[#b5f2bf]"
+                  isChristmas || isAnniversary ? "text-[#f1d58a]" : "text-[#b5f2bf]"
                 }`}
               >
                 A Family in Christ.
@@ -83,8 +93,10 @@ export default async function HomePage() {
             </SnowHeading>
             <div className="sanctuary-reveal-delay-1">
               <p className="mt-5 text-[17px] sm:text-[18px] leading-[1.6] text-[#e5f2e9] max-w-xl">
-                {IS_CHRISTMAS_SEASON ? (
+                {isChristmas ? (
                   CHRISTMAS_COPY.heroSubtitle
+                ) : isAnniversary ? (
+                  ANNIVERSARY_COPY.heroSubtitle
                 ) : (
                   <>
                     For 51 years in Lemery, Batangas, {CHURCH.name} has been a
@@ -97,10 +109,12 @@ export default async function HomePage() {
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <Link
                   href="/visit"
-                  className={`group inline-flex items-center gap-2 rounded-md px-6 py-3.5 text-[15px] font-semibold active:scale-[0.985] transition-all duration-150 ${
-                    IS_CHRISTMAS_SEASON
+                  className={`group inline-flex items-center gap-2 rounded-md px-6 py-3.5 text-[15px] font-semibold active:scale-[0.985] transition-colors duration-150 ${
+                    isChristmas
                       ? "bg-[#982027] text-[#fcfaf5] hover:bg-[#7c181e]"
-                      : "bg-emerald text-forest hover:bg-[#3ad155]"
+                      : isAnniversary
+                        ? "bg-[#c6922e] text-[#0b2915] hover:bg-[#d6a43e]"
+                        : "bg-emerald text-forest hover:bg-[#3ad155]"
                   }`}
                 >
                   Plan Your Visit
@@ -175,7 +189,7 @@ export default async function HomePage() {
       </section>
 
       {/* Live Announcements from LEBC Admin Portal / Supabase */}
-      <AnnouncementsSection announcements={announcements} />
+      <AnnouncementsSection announcements={announcements} theme={theme} />
 
       {/* 2. What to Expect This Sunday (Silk White) */}
       <section className="bg-silk py-20 sm:py-28">
@@ -539,7 +553,7 @@ export default async function HomePage() {
 
       {/* 6. Deep Forest Band — Watch Live & Grow #pamilyanglebc */}
       <section className="dark-surface relative overflow-hidden bg-forest text-silk py-20 sm:py-28">
-        {IS_CHRISTMAS_SEASON && (
+        {isChristmas && (
           <>
             <SeasonalSnowfall />
             <PineTreeSkyline />
@@ -562,7 +576,7 @@ export default async function HomePage() {
                 Worship with{" "}
                 <span
                   className={`italic ${
-                    IS_CHRISTMAS_SEASON ? "text-[#f1d58a]" : "text-[#b5f2bf]"
+                    isChristmas || isAnniversary ? "text-[#f1d58a]" : "text-[#b5f2bf]"
                   }`}
                 >
                   {CHURCH.hashtag}
@@ -653,7 +667,7 @@ export default async function HomePage() {
       <section className="bg-stone py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div className="flex items-start gap-4 max-w-xl">
-            {IS_CHRISTMAS_SEASON && (
+            {isChristmas && (
               <ChristmasTree size="md" className="hidden sm:block mt-1" />
             )}
             <div className="space-y-2">
@@ -673,8 +687,8 @@ export default async function HomePage() {
           <div className="flex flex-wrap items-center gap-3.5 shrink-0">
             <Link
               href="/visit"
-              className={`group inline-flex items-center gap-2 rounded-md px-6 py-3.5 text-[15px] font-semibold text-silk active:scale-[0.985] transition-all duration-150 ${
-                IS_CHRISTMAS_SEASON
+              className={`group inline-flex items-center gap-2 rounded-md px-6 py-3.5 text-[15px] font-semibold text-silk active:scale-[0.985] transition-colors duration-150 ${
+                isChristmas
                   ? "bg-[#982027] hover:bg-[#7c181e]"
                   : "bg-emerald-deep hover:bg-emerald-hover"
               }`}

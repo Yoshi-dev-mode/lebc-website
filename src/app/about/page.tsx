@@ -5,9 +5,9 @@ import { ArrowRight } from "lucide-react";
 import {
   CHURCH,
   CORE_BELIEFS,
-  IS_CHRISTMAS_SEASON,
   LOGO_QUADRANTS,
 } from "@/data/church";
+import { getSiteTheme } from "@/lib/theme";
 import { RevealFrame } from "@/components/RevealFrame";
 import { SeasonalSnowfall } from "@/components/SeasonalSnowfall";
 import { ChristmasDivider, ChristmasTree, PineTreeSkyline, SnowHeading } from "@/components/ChristmasDecorations";
@@ -18,7 +18,11 @@ export const metadata: Metadata = {
     "Discover the 51-year story of Lemery Evangelical Bible Church, our official Tagalog and English Mission & Vision, what our cross-and-circle logo means, and Pastor Emmanuel C. Aranas.",
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const theme = await getSiteTheme();
+  const isChristmas = theme === "christmas";
+  const isAnniversary = theme === "anniversary";
+
   return (
     <>
       {/* Opening Story */}
@@ -26,7 +30,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 space-y-12">
           <div className="max-w-3xl space-y-5">
             <div className="flex items-start gap-4">
-              {IS_CHRISTMAS_SEASON && <ChristmasTree size="md" className="hidden sm:block mt-1" />}
+              {isChristmas && <ChristmasTree size="md" className="hidden sm:block mt-1" />}
               <SnowHeading
                 as="h1"
                 variant="light"
@@ -70,7 +74,7 @@ export default function AboutPage() {
 
       {/* Bilingual Mission & Vision (Committed Forest Surface) */}
       <section className="dark-surface relative overflow-hidden bg-forest text-silk py-20 sm:py-28">
-        {IS_CHRISTMAS_SEASON && (
+        {isChristmas && (
           <>
             <SeasonalSnowfall />
             <PineTreeSkyline />
@@ -95,7 +99,7 @@ export default function AboutPage() {
             <div className="space-y-4">
               <h3
                 className={`text-[14px] font-semibold tracking-[0.04em] uppercase ${
-                  IS_CHRISTMAS_SEASON ? "text-[#f1d58a]" : "text-[#9deea9]"
+                  isChristmas || isAnniversary ? "text-[#f1d58a]" : "text-[#9deea9]"
                 }`}
               >
                 Sa Wikang Tagalog (Original)
@@ -108,7 +112,7 @@ export default function AboutPage() {
             <div className="space-y-4">
               <h3
                 className={`text-[14px] font-semibold tracking-[0.04em] uppercase ${
-                  IS_CHRISTMAS_SEASON ? "text-[#f1d58a]" : "text-[#9deea9]"
+                  isChristmas || isAnniversary ? "text-[#f1d58a]" : "text-[#9deea9]"
                 }`}
               >
                 In English
@@ -172,7 +176,7 @@ export default function AboutPage() {
       {/* Core Beliefs */}
       <section className="bg-silk py-20 sm:py-28 border-b border-line">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 space-y-12">
-          {IS_CHRISTMAS_SEASON && <ChristmasDivider />}
+          {isChristmas && <ChristmasDivider />}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4 space-y-4">
             <SnowHeading
@@ -259,7 +263,7 @@ export default function AboutPage() {
               <Link
                 href="/ministries"
                 className={`inline-flex items-center gap-2 rounded-md px-5 py-3 text-[15px] font-semibold text-silk transition-colors ${
-                  IS_CHRISTMAS_SEASON
+                  isChristmas
                     ? "bg-[#982027] hover:bg-[#7c181e]"
                     : "bg-emerald-deep hover:bg-emerald-hover"
                 }`}

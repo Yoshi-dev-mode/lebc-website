@@ -19,7 +19,7 @@
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
 }
 
-/* Reversible Warm Candlelight Christmas theme (toggle IS_CHRISTMAS_SEASON in src/data/church.ts) */
+/* Reversible Warm Candlelight Christmas theme (default/christmas/anniversary via Supabase site_settings) */
 html[data-theme="christmas"] {
   --bg-silk: #fcfaf5;
   --bg-stone: #f4efe4;
@@ -32,6 +32,19 @@ html[data-theme="christmas"] {
   --brand-crimson-hover: #7c181e;
   --border-subtle: #e2dccf;
   --border-on-dark: rgba(233, 199, 112, 0.24);
+}
+
+/* Warm Jubilee Anniversary theme (51 Years of God's Faithfulness) */
+html[data-theme="anniversary"] {
+  --bg-silk: #fdfbf6;
+  --bg-stone: #f5f1e6;
+  --bg-sage-wash: #eef4ec;
+  --brand-forest: #0b2915;
+  --brand-forest-soft: #143a21;
+  --brand-gold: #b8861d;
+  --brand-gold-soft: #e9c770;
+  --border-subtle: #e3decb;
+  --border-on-dark: rgba(233, 199, 112, 0.28);
 }
 
 @theme inline {
@@ -263,15 +276,21 @@ h4 {
   transform: scaleX(1);
 }
 
-/* Delicate seasonal hairline blending church emerald & candlelight gold */
+/* Delicate seasonal hairlines */
 .christmas-gold-rule {
   height: 2px;
   background: linear-gradient(90deg, #1cb537 0%, #c6922e 50%, #982027 100%);
 }
 
-/* Frosted snow caps resting directly along the top edges of light-surface heading glyphs */
-.snow-heading-light {
+.anniversary-gold-rule {
+  height: 2px;
+  background: linear-gradient(90deg, #1cb537 0%, #c6922e 50%, #1cb537 100%);
+}
+
+/* Frosted snow caps resting directly along the top edges of light-surface heading glyphs (Christmas only) */
+html[data-theme="christmas"] .snow-heading-light {
   filter: url(#lebc-snow-text-light);
+  padding-top: 0.25rem;
 }
 
 /* Restrained winter snow motes — GPU transform only, scoped to dark pine bands */

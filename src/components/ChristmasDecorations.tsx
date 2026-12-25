@@ -1,11 +1,9 @@
-import { IS_CHRISTMAS_SEASON } from "@/data/church";
-
 /**
  * Crisp geometric vector Christmas decorations matching LEBC's Warm Candlelight
  * Sanctuary palette (#0a2315 pine, #137a26/#1cb537 emerald, #982027 berry crimson,
  * #c6922e/#e9c770 starlight gold, #fcfaf5 candlelight ivory).
  * All elements are purely decorative (aria-hidden, pointer-events-none) and
- * toggled cleanly via IS_CHRISTMAS_SEASON in src/data/church.ts.
+ * toggled dynamically via `site_settings.site_theme` in Supabase.
  */
 
 export function ChristmasHat({ className = "" }: { className?: string }) {
@@ -108,8 +106,6 @@ export function HeaderSnowOverlay() {
  * resting along the top ridge of the evergreen Christmas navbar ribbon.
  */
 export function ChristmasHeaderSnowBank() {
-  if (!IS_CHRISTMAS_SEASON) return null;
-
   return (
     <div
       aria-hidden="true"
@@ -139,8 +135,6 @@ export function ChristmasHeaderSnowBank() {
  * Luminous falling snowflakes tailored for the dark evergreen Christmas header.
  */
 export function HeaderDarkSnowOverlay() {
-  if (!IS_CHRISTMAS_SEASON) return null;
-
   return (
     <div
       aria-hidden="true"
@@ -169,8 +163,6 @@ export function HeaderDarkSnowOverlay() {
  * Christmas header ribbon (never blocks clicks).
  */
 export function ChristmasHeaderIcicles() {
-  if (!IS_CHRISTMAS_SEASON) return null;
-
   return (
     <div
       aria-hidden="true"
@@ -404,8 +396,7 @@ export function SnowHeading({
   children: React.ReactNode;
 }) {
   const Tag = as;
-  const snowClass =
-    IS_CHRISTMAS_SEASON && variant === "light" ? "snow-heading-light pt-1" : "";
+  const snowClass = variant === "light" ? "snow-heading-light" : "";
 
   return (
     <div className={`relative ${wrapperClassName}`}>

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MessageCircle } from "lucide-react";
-import { CHURCH, IS_CHRISTMAS_SEASON, MINISTRIES } from "@/data/church";
+import { CHURCH, MINISTRIES } from "@/data/church";
+import { getSiteTheme } from "@/lib/theme";
 import { RevealFrame } from "@/components/RevealFrame";
 import { SeasonalSnowfall } from "@/components/SeasonalSnowfall";
 import { ChristmasTree, PineTreeSkyline, SnowHeading } from "@/components/ChristmasDecorations";
@@ -13,14 +14,18 @@ export const metadata: Metadata = {
     "Explore Music & Praise & Worship, Christian Education & Kids, Youth & Young Pro, Ushering & Hospitality, Kitchen & Family Fellowships, Technical & Multimedia, and Missions at LEBC.",
 };
 
-export default function MinistriesPage() {
+export default async function MinistriesPage() {
+  const theme = await getSiteTheme();
+  const isChristmas = theme === "christmas";
+  const isAnniversary = theme === "anniversary";
+
   return (
     <>
       {/* Header */}
       <section className="bg-silk pt-16 sm:pt-24 pb-16 border-b border-line">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 max-w-4xl">
           <div className="flex items-start gap-4">
-            {IS_CHRISTMAS_SEASON && <ChristmasTree size="md" className="hidden sm:block mt-1" />}
+            {isChristmas && <ChristmasTree size="md" className="hidden sm:block mt-1" />}
             <SnowHeading
               as="h1"
               variant="light"
@@ -109,7 +114,7 @@ export default function MinistriesPage() {
 
       {/* Volunteer Appreciation & Serve With Us */}
       <section className="dark-surface relative overflow-hidden bg-forest text-silk py-20 sm:py-28">
-        {IS_CHRISTMAS_SEASON && (
+        {isChristmas && (
           <>
             <SeasonalSnowfall />
             <PineTreeSkyline />
@@ -121,7 +126,7 @@ export default function MinistriesPage() {
           </blockquote>
           <p
             className={`text-[14px] font-semibold ${
-              IS_CHRISTMAS_SEASON ? "text-[#f1d58a]" : "text-[#9deea9]"
+              isChristmas || isAnniversary ? "text-[#f1d58a]" : "text-[#9deea9]"
             }`}
           >
             {CHURCH.verse1Cor1558.ref}
@@ -137,7 +142,7 @@ export default function MinistriesPage() {
               target="_blank"
               rel="noopener noreferrer"
               className={`inline-flex items-center gap-2 rounded-md px-6 py-3.5 text-[15px] font-semibold transition-colors ${
-                IS_CHRISTMAS_SEASON
+                isChristmas
                   ? "bg-[#982027] text-[#fcfaf5] hover:bg-[#7c181e]"
                   : "bg-emerald text-forest hover:bg-[#3ad155]"
               }`}

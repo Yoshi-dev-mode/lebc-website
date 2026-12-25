@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowUpRight, Clock, MapPin, HeartHandshake } from "lucide-react";
-import { CHURCH, IS_CHRISTMAS_SEASON, WEEKLY_GATHERINGS } from "@/data/church";
+import { CHURCH, WEEKLY_GATHERINGS } from "@/data/church";
+import { getSiteTheme } from "@/lib/theme";
 import {
   PlanYourVisitForm,
   PrayerRequestForm,
@@ -15,7 +16,10 @@ export const metadata: Metadata = {
     "Plan your first Sunday at Lemery Evangelical Bible Church (9:30 AM, Filipinismo St., Corner Mariño, Lemery, Batangas). What to expect, directions, and prayer requests.",
 };
 
-export default function VisitPage() {
+export default async function VisitPage() {
+  const theme = await getSiteTheme();
+  const isChristmas = theme === "christmas";
+
   return (
     <>
       {/* Intro Split */}
@@ -23,7 +27,7 @@ export default function VisitPage() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6 space-y-6">
             <div className="flex items-center gap-3">
-              {IS_CHRISTMAS_SEASON && <ChristmasTree size="md" />}
+              {isChristmas && <ChristmasTree size="md" />}
               <SnowHeading
                 as="h1"
                 variant="light"
@@ -130,7 +134,7 @@ export default function VisitPage() {
       {/* What to Expect Quick Answers */}
       <section className="bg-silk py-20 sm:py-24 border-t border-b border-line">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 space-y-10">
-          {IS_CHRISTMAS_SEASON && <ChristmasDivider className="mb-2" />}
+          {isChristmas && <ChristmasDivider className="mb-2" />}
           <SnowHeading
             as="h2"
             variant="light"
@@ -216,7 +220,7 @@ export default function VisitPage() {
               target="_blank"
               rel="noopener noreferrer"
               className={`inline-flex items-center gap-2 rounded-md px-5 py-3 text-[14px] font-semibold text-silk transition-colors ${
-                IS_CHRISTMAS_SEASON
+                isChristmas
                   ? "bg-[#982027] hover:bg-[#7c181e]"
                   : "bg-emerald-deep hover:bg-emerald-hover"
               }`}
