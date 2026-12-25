@@ -2,6 +2,10 @@
 
 import { useState } from "react";
 import { Check, Copy, Share2, ArrowUpRight } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+import { CopyButton, CopyButtonIcon } from "@animate-ui/react/primitives/buttons/copy";
+import { Highlight, HighlightItem } from "@animate-ui/react/primitives/effects/highlight";
+import { blur, useMotionTokens } from "@animate-ui/react/utils/motion";
 import { CHURCH } from "@/data/church";
 
 interface ShareInviteToolkitProps {
@@ -16,31 +20,12 @@ const INVITE_MESSAGES = {
 export function ShareInviteToolkit({
   variant = "dark",
 }: ShareInviteToolkitProps) {
+  const { spring, transition } = useMotionTokens();
   const [lang, setLang] = useState<"en" | "tl">("en");
   const [copied, setCopied] = useState(false);
 
   const isDark = variant === "dark";
   const currentMessage = INVITE_MESSAGES[lang];
-
-  async function handleCopy() {
-    try {
-      await navigator.clipboard.writeText(currentMessage);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2600);
-    } catch {
-      const textarea = document.createElement("textarea");
-      textarea.value = currentMessage;
-      textarea.setAttribute("readonly", "");
-      textarea.style.position = "absolute";
-      textarea.style.left = "-9999px";
-      document.body.appendChild(textarea);
-      textarea.select();
-      document.execCommand("copy");
-      document.body.removeChild(textarea);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2600);
-    }
-  }
 
   async function handleShare() {
     if (typeof navigator !== "undefined" && navigator.share) {
@@ -88,52 +73,63 @@ export function ShareInviteToolkit({
           </p>
         </div>
 
-        <div
-          role="group"
-          aria-label="Invite message language"
-          className={`inline-flex rounded-md p-1 shrink-0 self-start ${
+        <Highlight
+          mode="parent"
+          value={lang}
+          controlledItems
+          transition={spring.selection}
+          className={isDark ? "rounded bg-emerald" : "rounded bg-emerald-deep"}
+          containerClassName={`inline-flex rounded-md p-1 shrink-0 self-start ${
             isDark
               ? "bg-forest border border-[rgba(203,224,209,0.2)]"
               : "bg-silk border border-line"
           }`}
         >
-          <button
-            type="button"
-            onClick={() => {
-              setLang("en");
-              setCopied(false);
-            }}
-            className={`px-3 py-1.5 text-[13px] font-medium rounded transition-colors ${
-              lang === "en"
-                ? isDark
-                  ? "bg-emerald text-forest"
-                  : "bg-emerald-deep text-silk"
-                : isDark
-                  ? "text-[#cbe0d1] hover:text-silk"
-                  : "text-ink-muted hover:text-ink"
-            }`}
-          >
-            English
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setLang("tl");
-              setCopied(false);
-            }}
-            className={`px-3 py-1.5 text-[13px] font-medium rounded transition-colors ${
-              lang === "tl"
-                ? isDark
-                  ? "bg-emerald text-forest"
-                  : "bg-emerald-deep text-silk"
-                : isDark
-                  ? "text-[#cbe0d1] hover:text-silk"
-                  : "text-ink-muted hover:text-ink"
-            }`}
-          >
-            Tagalog
-          </button>
-        </div>
+          <div role="group" aria-label="Invite message language" className="contents">
+            <HighlightItem value="en" asChild>
+              <button
+                type="button"
+                aria-pressed={lang === "en"}
+                onClick={() => {
+                  setLang("en");
+                  setCopied(false);
+                }}
+                className={`relative z-10 px-3 py-1.5 text-[13px] font-medium rounded transition-colors ${
+                  lang === "en"
+                    ? isDark
+                      ? "text-forest font-semibold"
+                      : "text-silk font-semibold"
+                    : isDark
+                      ? "text-[#cbe0d1] hover:text-silk"
+                      : "text-ink-muted hover:text-ink"
+                }`}
+              >
+                English
+              </button>
+            </HighlightItem>
+            <HighlightItem value="tl" asChild>
+              <button
+                type="button"
+                aria-pressed={lang === "tl"}
+                onClick={() => {
+                  setLang("tl");
+                  setCopied(false);
+                }}
+                className={`relative z-10 px-3 py-1.5 text-[13px] font-medium rounded transition-colors ${
+                  lang === "tl"
+                    ? isDark
+                      ? "text-forest font-semibold"
+                      : "text-silk font-semibold"
+                    : isDark
+                      ? "text-[#cbe0d1] hover:text-silk"
+                      : "text-ink-muted hover:text-ink"
+                }`}
+              >
+                Tagalog
+              </button>
+            </HighlightItem>
+          </div>
+        </Highlight>
       </div>
 
       <p
@@ -148,38 +144,55 @@ export function ShareInviteToolkit({
       </p>
 
       <div className="flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          onClick={handleCopy}
-          className={`inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-[14px] font-semibold active:scale-[0.985] transition-all duration-150 ${
+        <CopyButton
+          content={currentMessage}
+          delay={2400}
+          copied={copied}
+          onCopiedChange={(next) => setCopied(next)}
+          className={`inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-[14px] font-semibold transition-colors duration-150 ${
             isDark
               ? "bg-emerald text-forest hover:bg-[#3ad155]"
               : "bg-emerald-deep text-silk hover:bg-emerald-hover"
           }`}
         >
-          {copied ? (
-            <>
-              <Check className="h-4 w-4" />
+          <CopyButtonIcon
+            icon={<Copy className="h-4 w-4" aria-hidden="true" />}
+            copiedIcon={<Check className="h-4 w-4" aria-hidden="true" />}
+            className="inline-flex h-4 w-4 items-center justify-center shrink-0"
+          />
+          <span className="inline-grid items-center">
+            <span className="invisible col-start-1 row-start-1 whitespace-nowrap">
               Message Copied
-            </>
-          ) : (
-            <>
-              <Copy className="h-4 w-4" />
-              Copy Invite
-            </>
-          )}
-        </button>
+            </span>
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.span
+                key={copied ? "copied" : "copy"}
+                initial={{ opacity: 0, filter: blur.icon }}
+                animate={{ opacity: 1, filter: "blur(0px)" }}
+                exit={{ opacity: 0, filter: blur.icon }}
+                transition={transition.swap}
+                className="col-start-1 row-start-1 whitespace-nowrap"
+              >
+                {copied ? "Message Copied" : "Copy Invite"}
+              </motion.span>
+            </AnimatePresence>
+          </span>
+        </CopyButton>
+
+        <span className="sr-only" role="status" aria-live="polite">
+          {copied ? "Invite message copied to clipboard" : ""}
+        </span>
 
         <button
           type="button"
           onClick={handleShare}
-          className={`inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-[14px] font-medium active:scale-[0.985] transition-all duration-150 border ${
+          className={`inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-[14px] font-medium active:scale-[0.985] transition-colors duration-150 border ${
             isDark
               ? "border-[rgba(203,224,209,0.35)] text-silk hover:bg-forest"
               : "border-line text-ink bg-silk hover:bg-sage"
           }`}
         >
-          <Share2 className="h-4 w-4" />
+          <Share2 className="h-4 w-4" aria-hidden="true" />
           Share on Facebook
         </button>
 
@@ -192,7 +205,10 @@ export function ShareInviteToolkit({
           }`}
         >
           Follow {CHURCH.handle}
-          <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <ArrowUpRight
+            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            aria-hidden="true"
+          />
         </a>
       </div>
     </div>

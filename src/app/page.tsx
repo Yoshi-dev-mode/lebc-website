@@ -23,13 +23,13 @@ import { ShareInviteToolkit } from "@/components/ShareInviteToolkit";
 import { RevealFrame } from "@/components/RevealFrame";
 import { SeasonalSnowfall } from "@/components/SeasonalSnowfall";
 import { ChristmasTree, PineTreeSkyline, SnowHeading } from "@/components/ChristmasDecorations";
+import { FollowerCounter } from "@/components/FollowerCounter";
 
 export default async function HomePage() {
   const [fb, announcements] = await Promise.all([
     getFacebookPageData(),
     getPublicAnnouncements(),
   ]);
-  const formattedFollowers = fb.followerCount.toLocaleString();
   const featuredStreams = fb.livestreams.slice(0, 3);
   const featuredPhotos = EVENT_PHOTOS.filter((p) => p.featuredOnHome);
   const albumLookup = new Map(RECENT_EVENTS.map((a) => [a.id, a]));
@@ -157,7 +157,7 @@ export default async function HomePage() {
               <Users className="h-5 w-5 text-emerald shrink-0" />
               <div>
                 <p className="text-[15px] font-semibold text-silk tabular-nums">
-                  {formattedFollowers} Followers on Facebook
+                  <FollowerCounter count={fb.followerCount} /> Followers on Facebook
                 </p>
                 <a
                   href={CHURCH.facebookUrl}
@@ -577,7 +577,7 @@ export default async function HomePage() {
                 </span>
                 . Join{" "}
                 <span className="text-silk font-semibold tabular-nums">
-                  {formattedFollowers} followers
+                  <FollowerCounter count={fb.followerCount} /> followers
                 </span>{" "}
                 on Facebook as we grow toward{" "}
                 <span className="text-silk font-medium tabular-nums">

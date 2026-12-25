@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { ChristmasBanner } from "@/components/ChristmasBanner";
 import { SnowTextFilterDefs } from "@/components/ChristmasDecorations";
 import { EmeraldCursor } from "@/components/EmeraldCursor";
+import { MotionProvider } from "@/components/MotionProvider";
 import { CHURCH, IS_CHRISTMAS_SEASON } from "@/data/church";
 import { getSiteUrl } from "@/lib/site-url";
 
@@ -103,12 +104,14 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        {IS_CHRISTMAS_SEASON && <SnowTextFilterDefs />}
-        {IS_CHRISTMAS_SEASON && <ChristmasBanner />}
-        <SiteHeader />
-        <main className="flex-1">{children}</main>
-        <SiteFooter />
-        <EmeraldCursor />
+        <MotionProvider>
+          {IS_CHRISTMAS_SEASON && <SnowTextFilterDefs />}
+          {IS_CHRISTMAS_SEASON && <ChristmasBanner />}
+          <SiteHeader />
+          <main className="flex-1">{children}</main>
+          <SiteFooter />
+          <EmeraldCursor />
+        </MotionProvider>
       </body>
     </html>
   );

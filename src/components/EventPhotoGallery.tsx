@@ -9,6 +9,8 @@ import {
   ChevronRight,
   X,
 } from "lucide-react";
+import { Highlight, HighlightItem } from "@animate-ui/react/primitives/effects/highlight";
+import { useMotionTokens } from "@animate-ui/react/utils/motion";
 import {
   EVENT_PHOTOS,
   RECENT_EVENTS,
@@ -17,6 +19,7 @@ import {
 } from "@/data/church";
 
 export function EventPhotoGallery() {
+  const { spring } = useMotionTokens();
   const [selectedAlbumId, setSelectedAlbumId] = useState<string>("all");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
@@ -64,57 +67,63 @@ export function EventPhotoGallery() {
   return (
     <div className="space-y-10">
       {/* Editorial hairline album filter bar */}
-      <div
-        role="tablist"
-        aria-label="Filter photos by church event album"
-        className="flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-line pb-4"
+      <Highlight
+        mode="parent"
+        value={selectedAlbumId}
+        controlledItems
+        className="rounded-md bg-sage border border-emerald/25"
+        transition={spring.selection}
+        containerClassName="flex flex-wrap items-center gap-x-2 gap-y-2 border-b border-line pb-4"
       >
-        <button
-          type="button"
-          role="tab"
-          aria-selected={selectedAlbumId === "all"}
-          onClick={() => {
-            setSelectedAlbumId("all");
-            setLightboxIndex(null);
-          }}
-          className={`relative pb-1.5 text-[14px] font-medium transition-colors whitespace-nowrap ${
-            selectedAlbumId === "all"
-              ? "text-emerald-deep font-semibold"
-              : "text-ink-muted hover:text-ink"
-          }`}
+        <div
+          role="tablist"
+          aria-label="Filter photos by church event album"
+          className="contents"
         >
-          All Events ({EVENT_PHOTOS.length})
-          {selectedAlbumId === "all" && (
-            <span className="absolute left-0 right-0 bottom-0 h-[2px] bg-emerald rounded-full" />
-          )}
-        </button>
-
-        {RECENT_EVENTS.map((album) => {
-          const active = selectedAlbumId === album.id;
-          return (
+          <HighlightItem value="all" asChild>
             <button
-              key={album.id}
               type="button"
               role="tab"
-              aria-selected={active}
+              aria-selected={selectedAlbumId === "all"}
               onClick={() => {
-                setSelectedAlbumId(album.id);
+                setSelectedAlbumId("all");
                 setLightboxIndex(null);
               }}
-              className={`relative pb-1.5 text-[14px] font-medium transition-colors whitespace-nowrap ${
-                active
+              className={`relative z-10 px-3 py-1.5 rounded-md text-[14px] font-medium transition-colors whitespace-nowrap ${
+                selectedAlbumId === "all"
                   ? "text-emerald-deep font-semibold"
                   : "text-ink-muted hover:text-ink"
               }`}
             >
-              {album.shortLabel}
-              {active && (
-                <span className="absolute left-0 right-0 bottom-0 h-[2px] bg-emerald rounded-full" />
-              )}
+              All Events ({EVENT_PHOTOS.length})
             </button>
-          );
-        })}
-      </div>
+          </HighlightItem>
+
+          {RECENT_EVENTS.map((album) => {
+            const active = selectedAlbumId === album.id;
+            return (
+              <HighlightItem key={album.id} value={album.id} asChild>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => {
+                    setSelectedAlbumId(album.id);
+                    setLightboxIndex(null);
+                  }}
+                  className={`relative z-10 px-3 py-1.5 rounded-md text-[14px] font-medium transition-colors whitespace-nowrap ${
+                    active
+                      ? "text-emerald-deep font-semibold"
+                      : "text-ink-muted hover:text-ink"
+                  }`}
+                >
+                  {album.shortLabel}
+                </button>
+              </HighlightItem>
+            );
+          })}
+        </div>
+      </Highlight>
 
       {/* Responsive Editorial Photo Grid */}
       <div

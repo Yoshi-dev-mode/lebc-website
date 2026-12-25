@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, Pin } from "lucide-react";
 import { IS_CHRISTMAS_SEASON } from "@/data/church";
 import type { ChurchAnnouncement } from "@/lib/announcements";
 import { SnowHeading } from "@/components/ChristmasDecorations";
+import { ScrollReveal } from "@/components/ScrollReveal";
 
 interface AnnouncementsSectionProps {
   announcements: ChurchAnnouncement[];
@@ -55,7 +56,7 @@ export function AnnouncementsSection({
         </div>
 
         <div className={gridClass}>
-          {announcements.map((item) => {
+          {announcements.map((item, idx) => {
             const isExternal =
               item.ctaUrl.startsWith("http://") || item.ctaUrl.startsWith("https://");
             const showCta = Boolean(item.ctaLabel && item.ctaUrl);
@@ -65,79 +66,80 @@ export function AnnouncementsSection({
                 : "text-emerald-deep";
 
             return (
-              <article
-                key={item.id}
-                className="rounded-xl bg-silk border border-line p-7 sm:p-8 flex flex-col justify-between gap-6 transition-colors duration-200 hover:border-[#b7cbbd]"
-              >
-                <div className="space-y-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-[13px]">
-                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                      <span className={`font-semibold ${accentClass}`}>
-                        {item.category}
-                      </span>
-                      {item.eventDateLabel && (
-                        <>
-                          <span aria-hidden="true" className="text-ink-muted/60">
-                            &middot;
-                          </span>
-                          <span className="font-medium text-ink-muted tabular-nums">
-                            {item.eventDateLabel}
-                          </span>
-                        </>
+              <ScrollReveal key={item.id} delay={idx * 0.07} className="flex">
+                <article
+                  className="flex-1 rounded-xl bg-silk border border-line p-7 sm:p-8 flex flex-col justify-between gap-6 transition-colors duration-200 hover:border-[#b7cbbd]"
+                >
+                  <div className="space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[13px]">
+                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                        <span className={`font-semibold ${accentClass}`}>
+                          {item.category}
+                        </span>
+                        {item.eventDateLabel && (
+                          <>
+                            <span aria-hidden="true" className="text-ink-muted/60">
+                              &middot;
+                            </span>
+                            <span className="font-medium text-ink-muted tabular-nums">
+                              {item.eventDateLabel}
+                            </span>
+                          </>
+                        )}
+                      </div>
+
+                      {item.isPinned && (
+                        <span
+                          className={`inline-flex items-center gap-1 text-[12px] font-semibold ${
+                            IS_CHRISTMAS_SEASON ? "text-[#982027]" : "text-emerald-deep"
+                          }`}
+                        >
+                          <Pin className="h-3.5 w-3.5" aria-hidden="true" />
+                          Pinned
+                        </span>
                       )}
                     </div>
 
-                    {item.isPinned && (
-                      <span
-                        className={`inline-flex items-center gap-1 text-[12px] font-semibold ${
-                          IS_CHRISTMAS_SEASON ? "text-[#982027]" : "text-emerald-deep"
-                        }`}
-                      >
-                        <Pin className="h-3.5 w-3.5" aria-hidden="true" />
-                        Pinned
-                      </span>
-                    )}
+                    <h3 className="font-serif text-[clamp(1.35rem,2vw,1.65rem)] font-medium leading-[1.22] tracking-[-0.02em] text-ink">
+                      {item.title}
+                    </h3>
+
+                    <p className="text-[15px] leading-[1.68] text-ink-muted max-w-[60ch]">
+                      {item.message}
+                    </p>
                   </div>
 
-                  <h3 className="font-serif text-[clamp(1.35rem,2vw,1.65rem)] font-medium leading-[1.22] tracking-[-0.02em] text-ink">
-                    {item.title}
-                  </h3>
-
-                  <p className="text-[15px] leading-[1.68] text-ink-muted max-w-[60ch]">
-                    {item.message}
-                  </p>
-                </div>
-
-                {showCta && (
-                  <div className="pt-5 border-t border-line">
-                    {isExternal ? (
-                      <a
-                        href={item.ctaUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-emerald-deep hover:text-emerald-hover hover:underline"
-                      >
-                        {item.ctaLabel}
-                        <ArrowUpRight
-                          className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                          aria-hidden="true"
-                        />
-                      </a>
-                    ) : (
-                      <Link
-                        href={item.ctaUrl}
-                        className="group inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-emerald-deep hover:text-emerald-hover hover:underline"
-                      >
-                        {item.ctaLabel}
-                        <ArrowRight
-                          className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                          aria-hidden="true"
-                        />
-                      </Link>
-                    )}
-                  </div>
-                )}
-              </article>
+                  {showCta && (
+                    <div className="pt-5 border-t border-line">
+                      {isExternal ? (
+                        <a
+                          href={item.ctaUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-emerald-deep hover:text-emerald-hover hover:underline"
+                        >
+                          {item.ctaLabel}
+                          <ArrowUpRight
+                            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                            aria-hidden="true"
+                          />
+                        </a>
+                      ) : (
+                        <Link
+                          href={item.ctaUrl}
+                          className="group inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-emerald-deep hover:text-emerald-hover hover:underline"
+                        >
+                          {item.ctaLabel}
+                          <ArrowRight
+                            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                            aria-hidden="true"
+                          />
+                        </Link>
+                      )}
+                    </div>
+                  )}
+                </article>
+              </ScrollReveal>
             );
           })}
         </div>

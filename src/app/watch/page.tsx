@@ -7,6 +7,7 @@ import { getFacebookPageData } from "@/lib/facebook";
 import { ShareInviteToolkit } from "@/components/ShareInviteToolkit";
 import { SeasonalSnowfall } from "@/components/SeasonalSnowfall";
 import { PineTreeSkyline, SnowHeading } from "@/components/ChristmasDecorations";
+import { FollowerCounter } from "@/components/FollowerCounter";
 
 export const metadata: Metadata = {
   title: "Watch & Connect",
@@ -16,7 +17,6 @@ export const metadata: Metadata = {
 
 export default async function WatchPage() {
   const fb = await getFacebookPageData();
-  const formattedFollowers = fb.followerCount.toLocaleString();
 
   return (
     <>
@@ -85,7 +85,11 @@ export default async function WatchPage() {
             </div>
 
             <p className="text-[14px] text-[#cbe0d1] tabular-nums">
-              Currently <span className="text-silk font-semibold">{formattedFollowers} followers</span> on Facebook — help us welcome our next neighbors!
+              Currently{" "}
+              <span className="text-silk font-semibold">
+                <FollowerCounter count={fb.followerCount} /> followers
+              </span>{" "}
+              on Facebook — help us welcome our next neighbors!
             </p>
           </div>
 

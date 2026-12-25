@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { ArrowUpRight, ChevronDown, ChevronUp, Search, X } from "lucide-react";
+import { Highlight, HighlightItem } from "@animate-ui/react/primitives/effects/highlight";
+import { useMotionTokens } from "@animate-ui/react/utils/motion";
 import {
   ARCHIVE_YEARS,
   FACEBOOK_ALBUM_ARCHIVE,
@@ -14,6 +16,7 @@ const INITIAL_VISIBLE = 8;
 const STEP_SIZE = 10;
 
 export function FacebookAlbumArchive() {
+  const { spring } = useMotionTokens();
   const [selectedYear, setSelectedYear] = useState<YearFilter>("all");
   const [query, setQuery] = useState("");
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE);
@@ -70,51 +73,57 @@ export function FacebookAlbumArchive() {
     <div className="space-y-8">
       {/* Year filter tabs + search control */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 border-b border-line pb-4">
-        <div
-          role="tablist"
-          aria-label="Filter Facebook albums by year"
-          className="flex flex-wrap items-center gap-x-6 gap-y-3"
+        <Highlight
+          mode="parent"
+          value={String(selectedYear)}
+          controlledItems
+          className="rounded-md bg-silk border border-emerald/25"
+          transition={spring.selection}
+          containerClassName="flex flex-wrap items-center gap-x-2 gap-y-2"
         >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={selectedYear === "all"}
-            onClick={() => handleSelectYear("all")}
-            className={`relative pb-1.5 text-[14px] transition-colors whitespace-nowrap tabular-nums ${
-              selectedYear === "all"
-                ? "text-emerald-deep font-semibold"
-                : "text-ink-muted font-medium hover:text-ink"
-            }`}
+          <div
+            role="tablist"
+            aria-label="Filter Facebook albums by year"
+            className="contents"
           >
-            All ({FACEBOOK_ALBUM_ARCHIVE.length})
-            {selectedYear === "all" && (
-              <span className="absolute left-0 right-0 bottom-0 h-[2px] bg-emerald rounded-full" />
-            )}
-          </button>
-
-          {ARCHIVE_YEARS.map((year) => {
-            const active = selectedYear === year;
-            return (
+            <HighlightItem value="all" asChild>
               <button
-                key={year}
                 type="button"
                 role="tab"
-                aria-selected={active}
-                onClick={() => handleSelectYear(year)}
-                className={`relative pb-1.5 text-[14px] transition-colors whitespace-nowrap tabular-nums ${
-                  active
+                aria-selected={selectedYear === "all"}
+                onClick={() => handleSelectYear("all")}
+                className={`relative z-10 px-3 py-1.5 rounded-md text-[14px] transition-colors whitespace-nowrap tabular-nums ${
+                  selectedYear === "all"
                     ? "text-emerald-deep font-semibold"
                     : "text-ink-muted font-medium hover:text-ink"
                 }`}
               >
-                {year} ({yearCounts.get(year) ?? 0})
-                {active && (
-                  <span className="absolute left-0 right-0 bottom-0 h-[2px] bg-emerald rounded-full" />
-                )}
+                All ({FACEBOOK_ALBUM_ARCHIVE.length})
               </button>
-            );
-          })}
-        </div>
+            </HighlightItem>
+
+            {ARCHIVE_YEARS.map((year) => {
+              const active = selectedYear === year;
+              return (
+                <HighlightItem key={year} value={String(year)} asChild>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => handleSelectYear(year)}
+                    className={`relative z-10 px-3 py-1.5 rounded-md text-[14px] transition-colors whitespace-nowrap tabular-nums ${
+                      active
+                        ? "text-emerald-deep font-semibold"
+                        : "text-ink-muted font-medium hover:text-ink"
+                    }`}
+                  >
+                    {year} ({yearCounts.get(year) ?? 0})
+                  </button>
+                </HighlightItem>
+              );
+            })}
+          </div>
+        </Highlight>
 
         {/* Compact search input */}
         <div className="relative w-full lg:w-80 shrink-0">
